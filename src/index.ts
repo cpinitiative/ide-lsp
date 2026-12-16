@@ -30,6 +30,10 @@ const certificate = fs.readFileSync(
 
 // create the express application
 const app = express();
+// health check for the status monitor (https://status.joincpi.org/)
+app.get("/ping", (req, res) => {
+  res.status(200).send("OK");
+});
 // server the static content, i.e. index.html
 app.use(express.static(__dirname));
 // start the server
